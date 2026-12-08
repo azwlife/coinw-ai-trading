@@ -72,7 +72,7 @@ h1 span + span { margin: 1.248cqw 0 0 .488cqw; font-size: 8.195cqw; }
   .description, .metadata { animation-delay: .15s; }
   @keyframes enter { from { opacity: 0; translate: 0 10px; } }
 }
-@media (max-width: 760px) {
+@media (max-width: 760px) and (pointer: coarse) {
   .hero { aspect-ratio: auto; min-height: 100svh; padding: 9vw 5vw 8vw; }
   
   h1 { position: static; font-size: clamp(24px, 7.9cqw, 60px); }
@@ -100,7 +100,7 @@ body {background:#f2f2f2}
 .card-right {left:50%;top:57.625%}
 .description p:first-child {line-height:1.36667}
 @media(min-width:761px){.metadata li {text-align:center} .metadata li:nth-child(1){width:8.3333cqw}.metadata li:nth-child(2){width:11.25cqw}.metadata li:nth-child(3){width:11.0417cqw}.metadata li:nth-child(4){width:12.8472cqw}}
-@media(max-width:760px){.art {height:72cqw}.composition{width:167cqw;translate:-46% -50%;animation:none}}
+@media(max-width:760px) and (pointer:coarse){.art {height:72cqw}.composition{width:167cqw;translate:-46% -50%;animation:none}}
 
 </style>
 <style>
@@ -113,6 +113,27 @@ body {background:#f2f2f2}
 .portfolio-header .GEoFnh { color: white; }
 .portfolio-header button { padding: 0; border: 0; background: transparent; color: inherit; cursor: pointer; }
 .portfolio-header [hidden] { display: none; }
+</style>
+<style>
+@media (min-width: 761px), (pointer: fine), (pointer: none) {
+  body {
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr);
+    height: 100vh;
+    height: 100dvh;
+  }
+  .hero-viewport {
+    container-type: size;
+    display: grid;
+    place-items: center;
+    min-width: 0;
+    min-height: 0;
+  }
+  .hero {
+    width: min(100cqw, 180cqh);
+    aspect-ratio: 1440 / 800;
+  }
+}
 </style>
 </head>
 <body>
@@ -136,7 +157,8 @@ body {background:#f2f2f2}
   </nav>
 </header>
 
-<main class="hero">
+<main class="hero-viewport">
+<div class="hero">
   
   <h1><span>Building <strong>CoinW AI</strong></span><span>Transaction Experience</span></h1>
   <figure class="art" aria-label="CoinW AI trading interface on a phone with two translucent cards">
@@ -158,6 +180,7 @@ body {background:#f2f2f2}
     <li>Platform : iOS / Android / Web</li>
     <li>Team : PM × 1 · Dev × 6 · Design × 1</li>
   </ul>
+</div>
 </main>
 <script>
 const header = document.querySelector('.portfolio-header');
