@@ -135,6 +135,43 @@ body {background:#f2f2f2}
   }
 }
 </style>
+<style>
+/* Section 02 — About Project. Keep the approved hero and header intact. */
+@media (min-width:761px), (pointer:fine), (pointer:none) {
+ body {display:block;height:auto;min-height:100dvh;}
+ .hero-viewport {height:calc(100dvh - var(--case-nav-height,58px));}
+}
+.about-project {position:relative;isolation:isolate;container-type:inline-size;overflow:hidden;background:linear-gradient(240.642deg,#fafbfc,#fff);color:#000;scroll-margin-top:58px;}
+.about-stage {position:relative;aspect-ratio:1440/810;overflow:hidden;}
+.about-heading {position:absolute;z-index:2;left:4.166667%;top:5.925926%;letter-spacing:-.013cqw;}
+.about-heading h2 {font-family:Satoshi,Arial,sans-serif;font-size:3.75cqw;line-height:4.375cqw;font-weight:700;margin:0;}
+.about-heading p {font-size:1.666667cqw;line-height:1.4;margin-top:.833333cqw;}
+.about-art {position:absolute;inset:0;pointer-events:none;z-index:-1;}
+.about-card {position:absolute;left:55.138889%;top:50%;transform:translateY(-50%);width:32.291667%;padding:2.083333cqw 2.083333cqw 8.333333cqw;background:rgba(255,255,255,.8);border-radius:1.666667cqw;box-shadow:.520833cqw 1.5625cqw 1.5625cqw rgba(157,157,211,.16);overflow:hidden;font-family:Satoshi,"PingFang SC","Microsoft YaHei",sans-serif;letter-spacing:-.013cqw;}
+.about-card h3 {font-size:1.666667cqw;font-weight:600;line-height:1.35;margin:0;}
+.about-card .eyebrow {font-size:.833333cqw;color:rgba(0,0,0,.4);margin-top:.416667cqw;}
+.about-strategies {margin:2.083333cqw 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:1.25cqw;}
+.about-strategies li {padding-bottom:1.25cqw;border-bottom:1px solid rgba(0,0,0,.04);}
+.about-strategies li:last-child {border:0;}
+.about-strategies h4 {font-size:.833333cqw;line-height:1.4;font-weight:600;margin:0;}
+.about-strategies .summary {font-size:.729167cqw;line-height:1.4;color:rgba(0,0,0,.4);margin-top:.104167cqw;}
+.about-strategies .detail {font-size:.625cqw;line-height:1.5;margin-top:.833333cqw;}
+.about-strategies .sep {color:rgba(0,0,0,.12);}
+@media(max-width:760px){
+ .about-stage{aspect-ratio:auto;min-height:0;padding:36px 5vw 48px;display:grid;gap:24px;}
+ .about-heading,.about-card{position:relative;left:auto;top:auto;transform:none;width:100%;}
+ .about-heading h2{font-size:clamp(32px,7vw,54px);line-height:1.15;}
+ .about-heading p{font-size:18px;margin-top:8px;}
+ .about-card{padding:24px;border-radius:20px;box-shadow:0 16px 32px rgba(157,157,211,.16);}
+ .about-card h3{font-size:24px;}
+ .about-card .eyebrow{font-size:12px;margin-top:6px;}
+ .about-strategies{gap:18px;margin-top:28px;}
+ .about-strategies li{padding-bottom:18px;}
+ .about-strategies h4{font-size:16px;}
+ .about-strategies .summary{font-size:13px;margin-top:4px;}
+ .about-strategies .detail{font-size:13px;line-height:1.65;margin-top:12px;}
+}
+</style>
 </head>
 <body>
 <header class="portfolio-header Cq-GcG" data-theme="light">
@@ -182,8 +219,24 @@ body {background:#f2f2f2}
   </ul>
 </div>
 </main>
+<section class="about-project" id="about-project" aria-labelledby="about-title">
+  <div class="about-stage">
+    <!-- Original Figma image layers pending local asset acquisition. Do not substitute or hotlink. -->
+    <div class="about-art" aria-hidden="true"></div>
+    <div class="about-heading"><h2 id="about-title">About Project</h2><p lang="zh-CN">项目背景 &amp; 产品痛点</p></div>
+    <article class="about-card" lang="zh-CN"><h3>项目背景</h3><p class="eyebrow">Design Strategy 设计策略</p>
+      <ol class="about-strategies"><li><h4>1. 建立统一的 AI 产品架构</h4><p class="summary">梳理 AI 能力、任务与入口的关系，明确模块分工。</p><p class="detail">建立 AI Capability Map（AI 能力地图）<span class="sep"> ｜ </span>梳理任务与能力的映射关系<span class="sep"> ｜ </span>定义全局入口与场景化专业入口的分工</p></li>
+<li><h4>2. 建立任务驱动的 AI 交互</h4><p class="summary">围绕用户意图，定义 AI 的任务处理与协作流程</p><p class="detail">定义用户意图与任务处理流程<span class="sep"> ｜ </span>明确 AI 的处理状态、结果反馈与追问方式<span class="sep"> ｜ </span>区分普通问答、专业分析与需要用户确认的操作</p></li>
+<li><h4>3. 构建信任与风险机制</h4><p class="summary">明确分析依据、风险提示与用户控制机制</p><p class="detail">设计 Evidence（分析依据）与数据时间范围的呈现方式<span class="sep"> ｜ </span>明确不确定、信息不足和能力不可用时的反馈<span class="sep"> ｜ </span>设计风险提示、操作确认与用户干预机制</p></li>
+<li><h4>4. 建立可扩展的 AI 设计系统</h4><p class="summary">沉淀可复用的 AI 组件、状态与交互规范。</p><p class="detail">统一基础交互状态与反馈规则<span class="sep"> ｜ </span>建立 AI 结果、建议、风险和确认等可复用组件<span class="sep"> ｜ </span>明确组件使用条件、状态变化与跨入口的一致性规则</p></li></ol>
+    </article>
+  </div>
+</section>
 <script>
 const header = document.querySelector('.portfolio-header');
+const syncHeaderHeight = () => document.documentElement.style.setProperty('--case-nav-height', `${header.getBoundingClientRect().height}px`);
+syncHeaderHeight();
+new ResizeObserver(syncHeaderHeight).observe(header);
 const toggle = header.querySelector('button');
 const menu = document.getElementById('portfolio-menu');
 function setMenu(open) {
