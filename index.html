@@ -178,6 +178,28 @@ body {background:#f2f2f2}
  .about-strategies .detail{font-size:13px;line-height:1.65;margin-top:12px;}
 }
 </style>
+<style>
+/* Adaptive navigation: section tint + real backdrop blur. */
+.portfolio-header.Cq-GcG {
+  --nav-rgb: 242,242,242;
+  background-color: rgba(var(--nav-rgb),.86);
+  -webkit-backdrop-filter: blur(20px) saturate(1.15);
+  backdrop-filter: blur(20px) saturate(1.15);
+  color: #0c0c0c;
+  border-bottom: 1px solid rgba(0,0,0,.09);
+  transition: background-color .35s var(--ease),color .35s var(--ease),border-color .35s var(--ease);
+}
+.portfolio-header.Cq-GcG[data-scrolled=true] {background-color:rgba(var(--nav-rgb),.54);}
+.portfolio-header.Cq-GcG[data-theme=dark] {color:#fcfaee;border-bottom-color:rgba(252,250,238,.12);}
+.portfolio-header.Cq-GcG[data-theme=dark] .GEoFnh {background:#fcfaee;color:#0e1711;}
+.portfolio-header.Cq-GcG[data-theme=dark] .GEoFnh:hover {background:#e8e6db;}
+.portfolio-header.Cq-GcG[data-theme=light] .GEoFnh {background:#0c0c0c;color:#fff;}
+.portfolio-header.Cq-GcG[data-theme=light] .GEoFnh:hover {background:#2a2a2a;}
+.portfolio-header ._6DoDyA {background:rgba(var(--nav-rgb),.97);color:inherit;transition:background-color .35s var(--ease),color .35s var(--ease);}
+.portfolio-header ._6DoDyA a {border-color:rgba(0,0,0,.1);}
+.portfolio-header[data-theme=dark] ._6DoDyA a {border-color:rgba(252,250,238,.12);}
+@media(prefers-reduced-motion:reduce){.portfolio-header.Cq-GcG,.portfolio-header ._6DoDyA,.portfolio-header .GEoFnh{transition:none;}}
+</style>
 </head>
 <body>
 <header class="portfolio-header Cq-GcG" data-theme="light">
@@ -200,7 +222,7 @@ body {background:#f2f2f2}
   </nav>
 </header>
 
-<main class="hero-viewport">
+<main class="hero-viewport" data-nav-rgb="242,242,242" data-nav-theme="light">
 <div class="hero">
   
   <h1><span>Building <strong>CoinW AI</strong></span><span>Transaction Experience</span></h1>
@@ -225,7 +247,7 @@ body {background:#f2f2f2}
   </ul>
 </div>
 </main>
-<section class="about-project" id="about-project" aria-labelledby="about-title">
+<section class="about-project" id="about-project" data-nav-rgb="238,228,250" data-nav-theme="light" aria-labelledby="about-title">
   <div class="about-stage">
     <!-- Background-only artwork exported from the Figma composition. -->
     <div class="about-art" aria-hidden="true"><img src="assets/about-project-bg.png" width="1440" height="810" alt="" decoding="async"></div>
@@ -258,7 +280,46 @@ document.addEventListener('keydown', event => {
   }
 });
 matchMedia('(max-width: 960px)').addEventListener('change', () => setMenu(false));
-window.addEventListener('scroll', () => { header.dataset.scrolled = String(scrollY > 4); }, { passive: true });
+// Select the module currently passing underneath the sticky navigation.
+// Image and gradient sections can declare their representative tint; solid-color
+// sections without a declaration inherit their computed background automatically.
+const navSections = Array.from(document.querySelectorAll('body > main, body > section, main > section')).filter(el => !el.closest('.portfolio-header'));
+const navColor = (el) => {
+  if (el.dataset.navRgb) {
+    const rgb = el.dataset.navRgb.split(',').map(Number);
+    if (rgb.length === 3 && rgb.every(v=>Number.isFinite(v)&&v>=0&&v<=255)) return rgb;
+  }
+  for (let node=el;node;node=node.parentElement) {
+    const value=getComputedStyle(node).backgroundColor;
+    const rgb=value.match(/[\d.]+/g)?.map(Number);
+    if(rgb && rgb.length>=3 && (rgb.length===3 || rgb[3]>.5)) return rgb.slice(0,3);
+  }
+  return [242,242,242];
+};
+let navFrame=0;
+function updateNavTheme(){
+  navFrame=0;
+  const bounds=header.getBoundingClientRect();
+  const probe=bounds.top+bounds.height*.5;
+  let active=navSections[0];
+  for(const section of navSections){
+    const rect=section.getBoundingClientRect();
+    if(rect.top<=probe && rect.bottom>probe) active=section;
+    else if(rect.top<=probe) active=section;
+  }
+  if(!active)return;
+  const rgb=navColor(active);
+  const luminance=rgb.map(v=>v/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4).reduce((sum,v,i)=>sum+v*[.2126,.7152,.0722][i],0);
+  const theme=active.dataset.navTheme || (luminance<.18?'dark':'light');
+  header.style.setProperty('--nav-rgb',rgb.join(','));
+  header.dataset.theme=theme;
+  header.dataset.scrolled=String(scrollY>4);
+}
+function requestNavTheme(){if(!navFrame)navFrame=requestAnimationFrame(updateNavTheme);}
+window.addEventListener('scroll',requestNavTheme,{passive:true});
+window.addEventListener('resize',requestNavTheme,{passive:true});
+window.addEventListener('pageshow',requestNavTheme);
+updateNavTheme();
 </script>
 </body>
 </html>
