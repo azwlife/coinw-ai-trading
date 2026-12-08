@@ -200,6 +200,57 @@ body {background:#f2f2f2}
 .portfolio-header[data-theme=dark] ._6DoDyA a {border-color:rgba(252,250,238,.12);}
 @media(prefers-reduced-motion:reduce){.portfolio-header.Cq-GcG,.portfolio-header ._6DoDyA,.portfolio-header .GEoFnh{transition:none;}}
 </style>
+<style>
+/* Shared responsive case grid — PayPath-inspired, measured CSS values not available. */
+:root {
+ --case-grid-max:1320px;
+ --case-grid-margin:48px;
+ --case-grid-gap:24px;
+ --case-grid-cols:12;
+ --case-content-width:min(var(--case-grid-max), calc(100% - 2 * var(--case-grid-margin)));
+}
+.portfolio-header .prO9r7 {width:var(--case-content-width);max-width:var(--case-grid-max);margin-inline:auto;}
+/* Keep the approved viewport-fit composition while using shared content edges. */
+.hero {
+ --hero-grid-inset:max(min(var(--case-grid-margin),4.166667cqw),calc((100% - var(--case-grid-max))/2));
+}
+@media (min-width:761px), (pointer:fine), (pointer:none){
+ .hero {width:min(100cqw,180cqh,1440px);}
+ .hero h1,.hero .description {left:var(--hero-grid-inset);}
+ .hero .metadata {right:var(--hero-grid-inset);}
+}
+.about-project {background:linear-gradient(135deg,#ede4fa,#faf5e9);}
+.about-stage {
+ container-type:inline-size;
+ width:100%;max-width:1440px;margin-inline:auto;
+ --stage-inset:max(var(--case-grid-margin),calc((100% - var(--case-grid-max))/2));
+ display:grid;
+ grid-template-columns:repeat(var(--case-grid-cols),minmax(0,1fr));
+ grid-template-rows:minmax(0,1fr);
+ column-gap:var(--case-grid-gap);
+ padding-inline:var(--stage-inset);
+}
+.about-heading {position:relative;left:auto;top:auto;grid-column:1 / 7;grid-row:1;align-self:start;margin-top:3.333333cqw;min-width:0;}
+.about-card {
+ position:relative;left:auto;top:auto;transform:none;
+ grid-column:7 / -1;grid-row:1;align-self:center;justify-self:center;
+ width: min(100%,32.291667cqw);min-width:0;
+}
+@media(max-width:1199px){
+ :root{--case-grid-cols:8;--case-grid-margin:32px;--case-grid-gap:20px;}
+ .about-heading{grid-column:1 / 5;}
+ .about-card{grid-column:5 / -1;width:100%;}
+}
+@media(max-width:760px){
+ :root{--case-grid-cols:4;--case-grid-margin:20px;--case-grid-gap:16px;}
+ .hero {--hero-grid-inset:var(--case-grid-margin);}
+ .about-stage {grid-template-rows:auto;row-gap:24px;padding:36px var(--case-grid-margin) 48px;aspect-ratio:auto;}
+ .about-heading,.about-art,.about-card{grid-column:1 / -1;grid-row:auto;}
+ .about-heading{margin-top:0;}
+ .about-art {width:calc(100% + 2 * var(--case-grid-margin));margin-inline:calc(-1 * var(--case-grid-margin));}
+ .about-card{width:100%;min-height:0;}
+}
+</style>
 </head>
 <body>
 <header class="portfolio-header Cq-GcG" data-theme="light">
