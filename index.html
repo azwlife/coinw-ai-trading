@@ -370,6 +370,17 @@ body {background:#f2f2f2}
 .overview-meta dd {color:#171717;}
 .overview-description {color:#444;}
 </style>
+<style>
+/* Tighten spacing above and below the overview phone only. */
+.overview-main {row-gap:clamp(40px,3.3vw,48px);}
+.overview-description {margin-top:-16px;}
+@media(max-width:1199px){.overview-description{margin-top:-16px;}}
+@media(max-width:760px){
+ .overview-main{row-gap:24px;}
+ .overview-visual{margin-top:0;}
+ .overview-description{margin-top:0;}
+}
+</style>
 </head>
 <body>
 <header class="portfolio-header Cq-GcG" data-theme="light">
