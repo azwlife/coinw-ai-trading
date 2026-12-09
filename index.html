@@ -550,6 +550,34 @@ body {background:#f2f2f2}
 @media(max-width:760px){.entry-grid{padding-block:56px;row-gap:28px;}.entry-comparison{row-gap:22px;}.entry-before,.entry-after{grid-column:1/-1;grid-row:auto;margin:0;}.entry-item{row-gap:12px;}.entry-arrow{position:static;transform:rotate(90deg);grid-column:1/-1;justify-self:center;}.entry-stage{height:clamp(365px,115vw,490px);}.entry-item figcaption h3{font-size:17px;}.entry-item figcaption p{font-size:13px;}}
 @media(prefers-reduced-motion:reduce){.entry-screen-motion{transition:none;}}
 </style>
+<style>
+/* Section 05 — staggered editorial AI experience showcase. */
+.case-flow{position:relative;isolation:isolate;background:#fdfdfd;color:#111;scroll-margin-top:var(--case-nav-height,58px);overflow:hidden;}
+.flow-grid{padding-block:clamp(64px,8vw,116px);row-gap:clamp(64px,10vw,144px);}
+.flow-header{grid-column:1/-1;display:grid;grid-template-columns:repeat(var(--case-grid-cols),minmax(0,1fr));column-gap:var(--case-grid-gap);border-top:1px solid #eee;padding-top:16px;}
+.flow-header span{display:block;font-size:12px;color:#888;margin-bottom:18px;}
+.flow-index{grid-column:1/3;}.flow-index strong{font-size:clamp(36px,4.2vw,60px);font-weight:600;letter-spacing:-.06em;}
+.flow-theme{grid-column:3/9;}.flow-theme h2{margin:0;font-weight:550;font-size:clamp(25px,3vw,43px);line-height:1.15;letter-spacing:-.04em;}.flow-theme p{font-size:15px;color:#777;margin-top:12px;}
+.flow-about{grid-column:10/-1;}.flow-about p{font-size:14px;line-height:1.7;color:#444;}
+.flow-canvas{grid-column:1/-1;position:relative;isolation:isolate;display:grid;grid-template-columns:repeat(var(--case-grid-cols),minmax(0,1fr));column-gap:var(--case-grid-gap);grid-template-rows:repeat(12,clamp(120px,11vw,165px));padding-bottom:clamp(150px,18vw,260px);}
+.flow-axis{position:absolute;inset:0 auto 0 50%;width:1px;background:#efefef;z-index:-1;}
+.flow-axis:before,.flow-axis:after{content:"";position:absolute;top:0;width:10px;height:10px;border-radius:50%;background:#ededed;}.flow-axis:before{right:18px;}.flow-axis:after{left:18px;}
+.flow-screen{margin:0;min-width:0;align-self:start;position:relative;display:flex;flex-direction:column;gap:20px;}
+.flow-screen-1{grid-column:1/4;grid-row:1/5;}.flow-screen-2{grid-column:5/9;grid-row:1/5;justify-self:center;width:100%;}
+.flow-screen-3{grid-column:10/-1;grid-row:5/9;}.flow-screen-4{grid-column:2/6;grid-row:7/13;justify-self:start;width:100%;}
+.flow-screen-5{grid-column:8/12;grid-row:10/13;justify-self:center;width:100%;}
+.flow-phone{position:relative;box-sizing:border-box;width:min(100%,258px);padding:5px;background:#141414;border:2px solid #444;border-radius:clamp(22px,2.6vw,37px);box-shadow:0 0 0 1px #b8b8b8,0 6px 14px #0000000d;overflow:hidden;}
+.flow-phone img{display:block;width:100%;height:auto;border-radius:clamp(16px,2vw,29px);}
+.flow-screen-2 .flow-phone,.flow-screen-5 .flow-phone{margin-inline:auto;}
+.flow-screen figcaption{max-width:270px;line-height:1.5;}
+.flow-screen-2 figcaption,.flow-screen-5 figcaption{margin-inline:auto;width:min(100%,258px);}
+.flow-num{font-size:12px;color:#888;}.flow-screen h3{font-size:18px;font-weight:550;margin:7px 0 5px;}.flow-screen figcaption p{font-size:13px;color:#686868;line-height:1.65;}
+.flow-watermark{position:absolute;z-index:-1;left:0;top:48%;font-size:clamp(72px,10vw,144px);font-weight:600;line-height:1;letter-spacing:-.07em;color:#f0f0f0;}
+.flow-cross{position:absolute;top:54%;left:0;right:0;height:1px;background:#efefef;z-index:-1;}.flow-cross span{display:grid;place-items:center;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:38px;height:38px;border-radius:50%;border:1px solid #eee;background:#fff;color:#777;}
+.flow-symbol{position:absolute;display:grid;place-items:center;width:58px;height:58px;background:#f3f3f3;border-radius:17px;font-size:24px;color:#777;z-index:-1;}.flow-symbol-one{right:0;top:20%;}.flow-symbol-two{left:0;top:41%;}.flow-symbol-three{right:0;top:77%;}
+@media(max-width:1199px){.flow-index{grid-column:1/2;}.flow-theme{grid-column:2/6;}.flow-about{grid-column:6/-1;}.flow-screen-1{grid-column:1/3;}.flow-screen-2{grid-column:4/6;}.flow-screen-3{grid-column:7/-1;}.flow-screen-4{grid-column:2/5;}.flow-screen-5{grid-column:6/9;}.flow-canvas{grid-template-rows:repeat(12,clamp(115px,12vw,145px));}}
+@media(max-width:760px){.flow-grid{padding-block:56px;row-gap:40px;}.flow-header{row-gap:24px;}.flow-index{grid-column:1/2;}.flow-theme{grid-column:2/-1;}.flow-about{grid-column:1/-1;}.flow-header span{margin-bottom:8px;}.flow-canvas{grid-template-rows:auto;row-gap:56px;padding-bottom:0;}.flow-screen{grid-column:1/-1;grid-row:auto;width:100%;justify-self:stretch;align-items:center;gap:16px;}.flow-phone{width:min(78%,258px);}.flow-screen figcaption{width:100%;max-width:300px;margin-inline:auto;text-align:center;}.flow-axis{opacity:.65;}.flow-symbol,.flow-watermark,.flow-cross{display:none;}}
+</style>
 </head>
 <body>
 <header class="portfolio-header Cq-GcG" data-theme="light">
@@ -733,6 +761,18 @@ body {background:#f2f2f2}
   </div>
  </div>
 </section>
+<section class="case-flow" id="ai-trading-experience" data-nav-rgb="253,253,253" data-nav-theme="light" aria-labelledby="flow-title">
+<div class="case-module-grid flow-grid">
+<div class="flow-header"><div class="flow-index"><span>№</span><strong>(B)</strong></div><div class="flow-theme"><span>Theme</span><h2 id="flow-title">AI Trading Experience</h2><p>AI 交易场景与功能体验</p></div><div class="flow-about"><span>About</span><p>从全局助手到行情场景、智能问答和交易诊断，展示 AI 能力如何融入交易体验。</p></div></div>
+<div class="flow-canvas"><div class="flow-axis" aria-hidden="true"></div><span class="flow-watermark" aria-hidden="true">Analysis</span><div class="flow-cross" aria-hidden="true"><span>↓</span></div>
+<figure class="flow-screen flow-screen-1"><div class="flow-phone"><img src="assets/flow-market-entry.png" width="375" height="813" alt="行情场景入口界面设计稿" loading="lazy" decoding="async"></div><figcaption><span class="flow-num">01 / Market Entry</span><h3>行情场景入口</h3><p>在行情页面提供场景化 AI 工具入口，连接相似 K 线、趋势预测及事件分析。</p></figcaption></figure>
+<figure class="flow-screen flow-screen-2"><div class="flow-phone"><img src="assets/flow-assistant.png" width="375" height="812" alt="全局 AI 助手界面设计稿" loading="lazy" decoding="async"></div><figcaption><span class="flow-num">02 / AI Assistant</span><h3>全局 AI 助手</h3><p>通过统一助手聚合常用交易任务与策略入口。</p></figcaption></figure>
+<figure class="flow-screen flow-screen-3"><div class="flow-phone"><img src="assets/flow-answer.png" width="375" height="813" alt="智能问答界面设计稿" loading="lazy" decoding="async"></div><figcaption><span class="flow-num">03 / Intelligent Answers</span><h3>智能问答</h3><p>围绕用户问题提供分析结果，并连接相关交易标的。</p></figcaption></figure>
+<figure class="flow-screen flow-screen-4"><div class="flow-phone"><img src="assets/flow-account.png" width="375" height="1068" alt="账户分析界面设计稿" loading="lazy" decoding="async"></div><figcaption><span class="flow-num">04 / Account Overview</span><h3>账户分析</h3><p>以账户概况和报告筛选帮助用户了解交易表现。</p></figcaption></figure>
+<figure class="flow-screen flow-screen-5"><div class="flow-phone"><img src="assets/flow-diagnosis.png" width="375" height="812" alt="交易诊断界面设计稿" loading="lazy" decoding="async"></div><figcaption><span class="flow-num">05 / Trading Diagnosis</span><h3>交易诊断</h3><p>呈现总盈亏、胜率、盈亏比及盈利曲线等交易诊断信息。</p></figcaption></figure>
+<div class="flow-symbol flow-symbol-one" aria-hidden="true">✦</div><div class="flow-symbol flow-symbol-two" aria-hidden="true">↗</div><div class="flow-symbol flow-symbol-three" aria-hidden="true">◎</div>
+</div></div></section>
+
 
 <script>
 // Optional, replaceable After-screen motion. Keep the original mockup as a fallback.
