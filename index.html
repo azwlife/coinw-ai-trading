@@ -349,6 +349,27 @@ body {background:#f2f2f2}
  .overview-phone{width:min(70vw,300px);}
 }
 </style>
+<style>
+/* Overview — subtle dot matrix */
+.overview-section {
+  --overview-paper:#f8f8f7;
+  --overview-dot:rgba(27,32,40,.075);
+  background-color:var(--overview-paper);
+  background-image:radial-gradient(circle, var(--overview-dot) .8px, transparent 1px);
+  background-size:22px 22px;
+  background-position:0 0;
+  color:#111;
+}
+.overview-intro {border-bottom-color:rgba(0,0,0,.045);}
+.overview-quote {color:#202020;}
+.overview-quote-mark {color:#343434;}
+.overview-attribution p,.overview-title p,.overview-meta dt,.overview-panel h3 {color:#777;}
+.overview-panel {background:#fff;border-color:rgba(0,0,0,.045);}
+.overview-panel h3 span,.overview-panel ul {color:#151515;}
+.overview-meta div {background:#fff;border-color:rgba(0,0,0,.045);}
+.overview-meta dd {color:#171717;}
+.overview-description {color:#444;}
+</style>
 </head>
 <body>
 <header class="portfolio-header Cq-GcG" data-theme="light">
@@ -396,7 +417,7 @@ body {background:#f2f2f2}
   </ul>
 </div>
 </main>
-<section class="about-project overview-section" id="about-project" data-nav-rgb="8,8,8" data-nav-theme="dark" aria-labelledby="about-title">
+<section class="about-project overview-section" id="about-project" data-nav-rgb="248,248,247" data-nav-theme="light" aria-labelledby="about-title">
   <div class="overview-intro">
     <div class="overview-grid">
       <div class="overview-statement" lang="zh-CN">
