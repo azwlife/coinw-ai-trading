@@ -476,6 +476,52 @@ body {background:#f2f2f2}
  .strategy-caption{left:20px;bottom:20px;font-size:12px;}
 }
 </style>
+<style>
+/* Review annotations — spacing and user research */
+.overview-intro{padding-bottom:clamp(48px,5.2vw,76px);}
+.overview-main{padding-top:clamp(48px,5.2vw,76px);}
+.challenge-grid{padding-top:clamp(76px,7vw,112px);}
+.case-user-research{position:relative;isolation:isolate;overflow:hidden;background:#f2f2f0;color:#172944;scroll-margin-top:var(--case-nav-height,58px);}
+.user-research-grid{padding-block:clamp(72px,8vw,120px);row-gap:clamp(36px,5.5vw,80px);}
+.user-research-heading{grid-column:1/8;padding-top:20px;min-width:0;}
+.user-research-heading h2{font-size:clamp(34px,3.7vw,54px);line-height:1.24;letter-spacing:-.04em;color:#768397;font-weight:400;margin:0;}
+.user-research-heading h2 span{color:#172944;}
+.user-research-heading p{margin-top:16px;font-size:14px;color:#687588;}
+.user-research-card{background:#fff;border-radius:8px;padding:clamp(24px,2.4vw,34px);min-width:0;align-self:start;}
+.user-research-holding{grid-column:3/7;grid-row:3;margin-top:clamp(54px,10vw,144px);}
+.user-research-trust{grid-column:8/-1;grid-row:3;}
+.user-research-label{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;font-size:12px;color:#637083;line-height:1.5;}
+.user-research-status{font-size:11px;color:#657388;}
+.user-research-card h3{font-size:clamp(18px,1.8vw,25px);line-height:1.5;font-weight:500;margin:34px 0 30px;}
+.user-research-key{font-size:clamp(30px,3.4vw,48px);letter-spacing:-.04em;font-weight:400;line-height:1.2;margin-bottom:28px;}
+.user-research-flow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;}
+.user-research-flow span{padding:12px 4px;text-align:center;background:#e4eef9;color:#243951;border-radius:4px;font-size:12px;}
+.user-research-flow span:first-child{background:#f9e6ba;}
+.user-research-flow span:last-child{background:#b7d9fa;}
+.user-research-evidence{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;}
+.user-research-evidence span{padding:13px 6px;text-align:center;font-size:12px;background:#e5edf7;border-radius:4px;overflow-wrap:anywhere;}
+.user-research-evidence span:first-child{background:#f9e6ba;}
+.user-research-evidence span:last-child{background:#b7d9fa;}
+.user-research-evidence small{display:block;font-size:11px;color:#52657d;margin-top:5px;}
+.user-research-note{font-size:13px;line-height:1.75;color:#677487;margin-top:26px;}
+.user-research-footer{grid-column:3/-1;color:#687588;font-size:12px;line-height:1.7;}
+@media(max-width:1199px){
+ .user-research-heading{grid-column:1/7;}
+ .user-research-holding{grid-column:1/5;}
+ .user-research-trust{grid-column:5/-1;}
+ .user-research-footer{grid-column:1/-1;}
+}
+@media(max-width:760px){
+ .overview-intro{padding-bottom:36px;}
+ .overview-main{padding-top:40px;}
+ .challenge-grid{padding-top:48px;}
+ .user-research-grid{padding-block:56px;row-gap:24px;}
+ .user-research-heading,.user-research-card,.user-research-footer{grid-column:1/-1;grid-row:auto;margin-top:0;}
+ .user-research-heading{padding-top:8px;}
+ .user-research-card h3{margin:24px 0;}
+ .user-research-key{margin-bottom:20px;}
+}
+</style>
 </head>
 <body>
 <header class="portfolio-header Cq-GcG" data-theme="light">
@@ -572,6 +618,27 @@ body {background:#f2f2f2}
    <ul><li>产品如何组织 AI 能力与入口</li><li>AI 如何理解用户的交易意图</li><li>分析结果如何连接到建议与操作</li><li>风险提示、用户确认与操作控制如何呈现</li></ul>
   </article>
   <div class="research-insight"><p class="research-kicker">Key Insight · 核心洞察</p><p>产品开始从单点功能集合<span>进入需要统一架构和协同体验的阶段。</span></p></div>
+ </div>
+</section>
+<section class="case-user-research" id="user-research" data-nav-rgb="242,242,240" data-nav-theme="light" aria-labelledby="user-research-title">
+ <div class="case-module-grid user-research-grid">
+  <div class="research-index"><span aria-hidden="true">✳</span> User Research <span class="research-number">03</span></div>
+  <div class="user-research-heading"><h2 id="user-research-title">从交易场景出发，<br><span>理解用户真正需要的 AI。</span></h2><p>用户调研 · Trading Needs &amp; User Intent</p></div>
+  <article class="user-research-card user-research-holding">
+   <div class="user-research-label"><span>01 / Holding Analysis</span><span class="user-research-status">已明确的产品需求</span></div>
+   <h3>持仓发生盈利或亏损时，用户需要 AI 帮助判断当前持仓状态。</h3>
+   <div class="user-research-key">持仓分析</div>
+   <div class="user-research-flow" aria-label="持仓与盈亏、市场数据、风险判断"><span>仓位 &amp; 盈亏</span><span>市场数据</span><span>风险判断</span></div>
+   <p class="user-research-note">结合当前仓位、盈亏状态与交易数据，分析持仓健康度、风险及后续调整方向。</p>
+  </article>
+  <article class="user-research-card user-research-trust">
+   <div class="user-research-label"><span>02 / Decision Support</span><span class="user-research-status">待验证的研究假设</span></div>
+   <h3>当 AI 给出交易建议时，用户是否能够理解依据，并保留最终决策权？</h3>
+   <div class="user-research-key">信任与控制</div>
+   <div class="user-research-evidence"><span>Evidence<small>分析依据</small></span><span>Risk<small>风险提示</small></span><span>Control<small>用户确认</small></span></div>
+   <p class="user-research-note">后续通过用户访谈和任务测试验证：建议是否易于理解、风险是否清晰、操作是否可控。</p>
+  </article>
+  <div class="user-research-footer"><p>研究依据：已有产品需求与功能资料；尚无可核实的用户访谈样本及量化统计。</p></div>
  </div>
 </section>
 <section class="case-challenges" id="design-challenges" data-nav-rgb="238,228,250" data-nav-theme="light" aria-labelledby="challenge-title">
