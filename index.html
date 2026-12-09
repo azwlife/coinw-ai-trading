@@ -390,6 +390,92 @@ body {background:#f2f2f2}
  .overview-main{padding-top:32px;}
 }
 </style>
+<style>
+/* Section 03 — Research, Design Challenges and Design Strategy.
+   Shared page grid: 12 / 8 / 4 columns, consistent gutters and max width. */
+.case-research,.case-challenges,.case-strategy {position:relative;isolation:isolate;scroll-margin-top:var(--case-nav-height,58px);color:#111;overflow:hidden;}
+.case-module-grid {position:relative;z-index:1;width:var(--case-content-width);max-width:var(--case-grid-max);margin-inline:auto;display:grid;grid-template-columns:repeat(var(--case-grid-cols),minmax(0,1fr));column-gap:var(--case-grid-gap);}
+.case-research {background:#f2f2f0;color:#172944;}
+.research-grid {padding-block:clamp(70px,9vw,128px);row-gap:clamp(32px,5vw,72px);}
+.research-index {grid-column:1/-1;display:flex;align-items:center;justify-content:center;gap:10px;font-size:13px;position:relative;}
+.research-index>span:first-child {color:#aeb5be;font-size:20px;}
+.research-number {position:absolute;right:0;color:#8b96a4;}
+.research-heading {grid-column:1/8;max-width:680px;padding-top:24px;}
+.research-heading h2 {margin:0;font-size:clamp(36px,4vw,58px);line-height:1.2;letter-spacing:-.045em;font-weight:400;color:#768397;}
+.research-heading h2 span {color:#172944;}
+.research-heading p {margin-top:14px;font-size:15px;color:#687588;}
+.research-panel {background:#fff;border-radius:16px;padding:clamp(24px,2.6vw,36px);align-self:start;min-width:0;}
+.research-current {grid-column:3/7;grid-row:3;margin-top:clamp(44px,9vw,130px);}
+.research-competitive {grid-column:8/-1;grid-row:3;}
+.research-kicker {font-size:12px;color:#748195;line-height:1.5;}
+.research-panel h3 {margin:24px 0 26px;font-size:clamp(20px,2vw,28px);font-weight:500;line-height:1.3;}
+.research-panel dl {margin:0;display:grid;gap:20px;}
+.research-panel dl div {border-bottom:1px solid #e8ebef;padding-bottom:16px;}
+.research-panel dl div:last-child {border:0;padding-bottom:0;}
+.research-panel dt {font-size:15px;font-weight:500;}
+.research-panel dd {margin:8px 0 0;color:#596777;font-size:14px;line-height:1.65;}
+.research-summary {font-size:16px;line-height:1.65;}
+.research-panel ul {padding-left:19px;margin-top:22px;display:grid;gap:10px;color:#42526a;font-size:14px;line-height:1.55;}
+.research-insight {grid-column:2/-1;margin-top:clamp(24px,4vw,60px);padding-bottom:16px;}
+.research-insight>p:last-child {margin-top:18px;font-size:clamp(30px,4.1vw,60px);letter-spacing:-.04em;line-height:1.3;font-weight:400;}
+.research-insight>p:last-child span {display:block;color:#758296;}
+.case-challenges {background:#f5eef9;}
+.challenge-art {position:absolute;inset:0;z-index:0;overflow:hidden;}
+.challenge-art img {display:block;width:100%;height:100%;object-fit:cover;object-position:35% bottom;}
+.challenge-grid {min-height:clamp(720px,56.25vw,900px);padding-block:48px;align-items:center;}
+.challenge-heading {grid-column:1/7;grid-row:1;align-self:start;}
+.challenge-heading h2 {font-size:clamp(34px,3.75vw,54px);letter-spacing:-.045em;line-height:1.1;margin:0;}
+.challenge-heading p {font-size:18px;margin-top:12px;}
+.challenge-panel {grid-column:7/-1;grid-row:1;justify-self:center;width:100%;max-width:560px;padding:clamp(26px,3vw,40px);border-radius:26px;background:rgba(255,255,255,.88);box-shadow:0 22px 42px rgba(95,79,146,.10);backdrop-filter:blur(12px);}
+.challenge-panel h3 {font-size:25px;line-height:1.3;margin:0;}
+.challenge-kicker {color:#777;font-size:13px;margin-top:8px;}
+.challenge-panel ol {list-style:none;padding:0;margin:28px 0 0;display:grid;gap:16px;}
+.challenge-panel li {border-bottom:1px solid #0000000b;padding-bottom:16px;}
+.challenge-panel li:last-child {border:0;padding-bottom:0;}
+.challenge-panel h4 {font-size:15px;margin:0;font-weight:650;line-height:1.5;}
+.challenge-summary {font-size:13px;color:#666;line-height:1.6;margin-top:4px;}
+.challenge-detail {font-size:13px;line-height:1.65;margin-top:10px;overflow-wrap:anywhere;}
+.case-strategy {background:#fff;}
+.strategy-grid {padding-block:clamp(72px,8vw,120px);row-gap:var(--case-grid-gap);}
+.strategy-heading {grid-column:1/-1;margin-bottom:clamp(16px,3vw,40px);}
+.strategy-heading h2 {font-size:clamp(32px,4.1vw,60px);margin:0;font-weight:700;line-height:1.18;letter-spacing:-.04em;}
+.strategy-heading p {font-size:clamp(15px,1.65vw,22px);margin-top:12px;}
+.strategy-card {grid-column:span 6;position:relative;isolation:isolate;overflow:hidden;border-radius:24px;background:#f1f1f1;min-width:0;aspect-ratio:628/500;padding:clamp(22px,2.25vw,32px);}
+.strategy-card-top {display:flex;align-items:center;justify-content:space-between;color:#777;font-size:14px;gap:12px;}
+.strategy-card-top img {display:block;width:32px;height:32px;object-fit:contain;}
+.strategy-card h3 {font-size:clamp(21px,2.2vw,32px);line-height:1.3;font-weight:650;margin:22px 0 0;letter-spacing:-.025em;}
+.strategy-art {position:absolute;right:5.1%;bottom:6.4%;height:auto;max-height:65.2%;width:auto;max-width:54.7%;object-fit:contain;z-index:-1;}
+.strategy-card-1 .strategy-art,.strategy-card-4 .strategy-art {max-width:47.8%;}
+.strategy-card-2 .strategy-art,.strategy-card-3 .strategy-art {bottom:10.8%;}
+.strategy-caption {position:absolute;left:clamp(22px,2.25vw,32px);bottom:clamp(22px,2.25vw,32px);font-size:14px;line-height:1.4;max-width:45%;}
+@media(max-width:1199px){
+ .research-heading{grid-column:1/7;}
+ .research-current{grid-column:1/5;}
+ .research-competitive{grid-column:5/-1;}
+ .research-insight{grid-column:1/-1;}
+ .challenge-heading{grid-column:1/5;}
+ .challenge-panel{grid-column:5/-1;}
+ .challenge-grid{min-height:760px;}
+ .strategy-card{grid-column:span 4;min-height:330px;}
+}
+@media(max-width:760px){
+ .research-grid{padding-block:56px;row-gap:24px;}
+ .research-heading,.research-current,.research-competitive,.research-insight{grid-column:1/-1;grid-row:auto;margin-top:0;}
+ .research-heading{padding-top:12px;}
+ .research-panel h3{margin:18px 0;}
+ .research-insight{padding-block:22px 0;}
+ .case-challenges{display:flex;flex-direction:column;}
+ .challenge-grid{min-height:0;padding-block:36px 56px;row-gap:22px;order:1;}
+ .challenge-art{position:relative;inset:auto;aspect-ratio:4/3;order:0;}
+ .challenge-art img{object-position:left bottom;}
+ .challenge-heading,.challenge-panel{grid-column:1/-1;grid-row:auto;max-width:none;}
+ .challenge-panel{padding:24px;}
+ .strategy-grid{padding-block:56px;row-gap:16px;}
+ .strategy-card{grid-column:1/-1;min-height:300px;padding:20px;}
+ .strategy-card h3{margin-top:15px;}
+ .strategy-caption{left:20px;bottom:20px;font-size:12px;}
+}
+</style>
 </head>
 <body>
 <header class="portfolio-header Cq-GcG" data-theme="light">
@@ -464,6 +550,70 @@ body {background:#f2f2f2}
     <figure class="overview-visual" role="img" aria-label="CoinW AI trading interface on a smartphone"><div class="overview-phone" aria-hidden="true"></div></figure>
     <p class="overview-description" lang="zh-CN">CoinW 已陆续上线行情分析、币种洞察、持仓日报、交易诊断及 AI 交易助手，并开始规划策略生成与 Agent 相关能力。随着 AI 能力逐渐覆盖更多交易环节，原有以独立功能和入口为主的产品结构面临新的复杂度挑战。CoinW AI 正从单点智能功能的集合，迈向统一架构与协同体验的交易智能系统。</p>
   </div>
+</section>
+
+<section class="case-research" id="research" data-nav-rgb="242,242,240" data-nav-theme="light" aria-labelledby="research-title">
+ <div class="case-module-grid research-grid">
+  <div class="research-index"><span aria-hidden="true">✳</span> Research &amp; Analysis <span class="research-number">03</span></div>
+  <div class="research-heading"><h2 id="research-title">产品现状与<br><span>竞品分析</span></h2><p>Current State &amp; Competitive Analysis</p></div>
+  <article class="research-panel research-current">
+   <p class="research-kicker">Current State · CoinW AI</p>
+   <h3>CW 当前产品现状</h3>
+   <dl>
+    <div><dt>01 / Capability 目前产品能力</dt><dd>AI 能力已经覆盖多个交易场景。</dd></div>
+    <div><dt>02 / Experience 产品体验</dt><dd>AI 体验仍主要以功能和入口为组织方式。</dd></div>
+    <div><dt>03 / System 设计系统</dt><dd>统一的产品模型与 AI 交互体系尚未形成。</dd></div>
+   </dl>
+  </article>
+  <article class="research-panel research-competitive">
+   <p class="research-kicker">Competitive Analysis</p>
+   <h3>行业竞品分析</h3>
+   <p class="research-summary">竞品正在从搜索、助手、策略到 Agent 等不同方向探索 AI Trading，而 CoinW 已具备较完整的持仓与风险智能基础。</p>
+   <ul><li>产品如何组织 AI 能力与入口</li><li>AI 如何理解用户的交易意图</li><li>分析结果如何连接到建议与操作</li><li>风险提示、用户确认与操作控制如何呈现</li></ul>
+  </article>
+  <div class="research-insight"><p class="research-kicker">Key Insight · 核心洞察</p><p>产品开始从单点功能集合<span>进入需要统一架构和协同体验的阶段。</span></p></div>
+ </div>
+</section>
+<section class="case-challenges" id="design-challenges" data-nav-rgb="238,228,250" data-nav-theme="light" aria-labelledby="challenge-title">
+ <div class="challenge-art" aria-hidden="true"><img src="assets/about-project-bg.png" width="1440" height="810" alt="" decoding="async" loading="lazy"></div>
+ <div class="case-module-grid challenge-grid">
+  <div class="challenge-heading"><h2 id="challenge-title">Design Challenges</h2><p>设计挑战</p></div>
+  <article class="challenge-panel"><h3>设计挑战</h3><p class="challenge-kicker">Design Strategy 设计策略</p>
+    <ol><li><h4>1. 建立统一的 AI 产品架构</h4><p class="challenge-summary">梳理 AI 能力、任务与入口的关系，明确模块分工。</p><p class="challenge-detail">建立 AI Capability Map（AI 能力地图）｜梳理任务与能力的映射关系｜定义全局入口与场景化专业入口的分工</p></li>
+<li><h4>2. 建立任务驱动的 AI 交互</h4><p class="challenge-summary">围绕用户意图，定义 AI 的任务处理与协作流程</p><p class="challenge-detail">定义用户意图与任务处理流程｜明确 AI 的处理状态、结果反馈与追问方式｜区分普通问答、专业分析与需要用户确认的操作</p></li>
+<li><h4>3. 构建信任与风险机制</h4><p class="challenge-summary">明确分析依据、风险提示与用户控制机制</p><p class="challenge-detail">设计 Evidence（分析依据）与数据时间范围的呈现方式｜明确不确定、信息不足和能力不可用时的反馈｜设计风险提示、操作确认与用户干预机制</p></li>
+<li><h4>4. 建立可扩展的 AI 设计系统</h4><p class="challenge-summary">沉淀可复用的 AI 组件、状态与交互规范。</p><p class="challenge-detail">统一基础交互状态与反馈规则｜建立 AI 结果、建议、风险和确认等可复用组件｜明确组件使用条件、状态变化与跨入口的一致性规则</p></li></ol>
+  </article>
+ </div>
+</section>
+<section class="case-strategy" id="design-strategy" data-nav-rgb="255,255,255" data-nav-theme="light" aria-labelledby="strategy-title">
+ <div class="case-module-grid strategy-grid">
+  <div class="strategy-heading"><h2 id="strategy-title">构建统一的 AI 交易体验</h2><p>解决设计痛点的设计策略方案</p></div>
+  <article class="strategy-card strategy-card-1">
+    <div class="strategy-card-top"><span>产品地图搭建</span><img src="assets/strategy-architecture-icon.png" width="32" height="32" alt="" loading="lazy"></div>
+    <h3>构建 AI 产品架构</h3>
+    <img class="strategy-art" src="assets/strategy-architecture.png" width="300" height="326" alt="" decoding="async" loading="lazy">
+    <p class="strategy-caption">从功能分散到能力体系</p>
+  </article>
+<article class="strategy-card strategy-card-2">
+    <div class="strategy-card-top"><span>任务与入口映射</span><img src="assets/strategy-agent-icon.png" width="32" height="32" alt="" loading="lazy"></div>
+    <h3>任务驱动的 AI 交互</h3>
+    <img class="strategy-art" src="assets/strategy-agent.png" width="312" height="268" alt="" decoding="async" loading="lazy">
+    <p class="strategy-caption">让 AI 出现在正确的场景</p>
+  </article>
+<article class="strategy-card strategy-card-3">
+    <div class="strategy-card-top"><span>体验设计决策</span><img src="assets/strategy-system-icon.png" width="32" height="32" alt="" loading="lazy"></div>
+    <h3>可扩展的 AI 设计系统</h3>
+    <img class="strategy-art" src="assets/strategy-gpu.png" width="343" height="275" alt="" decoding="async" loading="lazy">
+    <p class="strategy-caption">更一致的 AI 交易体验</p>
+  </article>
+<article class="strategy-card strategy-card-4">
+    <div class="strategy-card-top"><span>体验设计决策</span><img src="assets/strategy-system-icon.png" width="32" height="32" alt="" loading="lazy"></div>
+    <h3>信任与风险机制</h3>
+    <img class="strategy-art" src="assets/strategy-architecture.png" width="300" height="326" alt="" decoding="async" loading="lazy">
+    <p class="strategy-caption">让 AI 金融交易更值得信任</p>
+  </article>
+ </div>
 </section>
 <script>
 // Reuse the existing project-specific phone assets without duplicating embedded image bytes.
