@@ -381,6 +381,15 @@ body {background:#f2f2f2}
  .overview-description{margin-top:0;}
 }
 </style>
+<style>
+/* Reduce whitespace between the project introduction and overview cards. */
+.overview-intro {padding-bottom:clamp(32px,3.3vw,48px);}
+.overview-main {padding-top:clamp(32px,3.3vw,48px);}
+@media(max-width:760px){
+ .overview-intro{padding-bottom:24px;}
+ .overview-main{padding-top:32px;}
+}
+</style>
 </head>
 <body>
 <header class="portfolio-header Cq-GcG" data-theme="light">
