@@ -792,6 +792,99 @@ body{font-family:var(--ds-font);color:var(--ds-ink);background:var(--ds-neutral)
   .brand-swatches { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 </style>
+<style id="brand-template-layout">
+/* Selected Figma reference: three full-width editorial panels, no bento reinterpretation. */
+.brand-template{position:relative;container-type:inline-size;isolation:isolate;overflow:hidden;padding:0;scroll-margin-top:var(--case-nav-height,58px);--brand-violet:#8757ff;--brand-ink:#1a1a1a;--brand-serif:Georgia,"Times New Roman",serif;--brand-gutter:7.15cqw;--brand-gap:1.45cqw;--brand-label:clamp(12px,1.05cqw,16px);--brand-body:clamp(14px,1.12cqw,18px);}
+.brand-template-inner{width:85.7%;margin:0 auto;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--brand-gap);position:relative;}
+.brand-mark-section{color:#fff;background:radial-gradient(ellipse at 69% 49%,#a485ff 0%,#936bff 31%,#8757ff 68%);}
+.brand-mark-layout{min-height:73.52cqw;padding-block:7.15cqw;grid-template-rows:1fr auto;}
+.brand-mark-copy{grid-column:1/6;grid-row:1;align-self:start;min-width:0;}
+.brand-template-tag{display:inline-flex;align-items:center;gap:.6cqw;border-radius:999px;padding:.8cqw 1.2cqw;font-size:var(--brand-label);line-height:1;letter-spacing:.045em;font-weight:500;white-space:nowrap;background:#ffffff24;color:inherit;}
+.brand-template-tag i{width:.55cqw;height:.55cqw;min-width:6px;min-height:6px;border-radius:50%;background:currentColor;display:block;}
+.brand-mark-copy h2,.brand-lockup-heading h2{font-family:var(--brand-serif);font-style:italic;font-weight:400;letter-spacing:-.065em;line-height:.98;margin:1.2cqw 0 1.8cqw;}
+.brand-mark-copy h2{font-size:6.65cqw;color:#fff;}
+.brand-mark-copy>p,.brand-mark-principles p{font-size:var(--brand-body);line-height:1.65;color:#f1eaff;}
+.brand-mark-principles{grid-column:1/6;grid-row:2;list-style:none;padding:0;margin:0 0 .2cqw;}
+.brand-mark-principles li{display:grid;grid-template-columns:2.85cqw 1fr;align-items:start;padding:1.55cqw 0 1.65cqw;border-top:1px solid #ffffff30;}
+.brand-mark-principles li>span{font-size:var(--brand-label);color:#eee5ff;padding-top:.25cqw;}
+.brand-mark-principles h3{font-size:clamp(16px,1.55cqw,24px);font-weight:500;line-height:1.35;margin:0 0 .55cqw;color:#fff;}
+.brand-mark-construction{grid-column:7/-1;grid-row:1/3;align-self:center;justify-self:end;width:110%;aspect-ratio:1;position:relative;display:grid;place-items:center;}
+.brand-guide-lines{position:absolute;inset:0;width:100%;height:100%;color:#ffffff40;}
+.brand-app-icon{background:#fff;border-radius:28%;display:grid;place-items:center;position:relative;width:8.55cqw;aspect-ratio:1;isolation:isolate;}
+.brand-construction-icon{width:63.53%;aspect-ratio:1;border-radius:28%;}
+.brand-symbol-crop{position:relative;overflow:hidden;width:47%;aspect-ratio:80/81;display:block;}
+.brand-symbol-crop img{position:absolute;display:block;max-width:none;width:486.8125%;height:100%;left:0;top:0;filter:brightness(0) saturate(100%) invert(31%) sepia(91%) saturate(2221%) hue-rotate(244deg) brightness(103%) contrast(100%);}
+.brand-inner-circle{position:absolute;inset:19%;border-radius:50%;border:1px solid #8757ff22;pointer-events:none;}
+.brand-inner-circle:after{content:"";position:absolute;inset:30%;border:1px solid #8757ff55;border-radius:50%;}
+.brand-guide-caption{position:absolute;left:19%;top:83%;font-size:var(--brand-label);color:#eee5ff;}
+.brand-lockup-section{background:#f7f7f7;color:var(--brand-ink);}
+.brand-lockup-layout{min-height:57.43cqw;padding-block:7.15cqw 1.45cqw;grid-template-rows:1fr 30cqw;row-gap:4.5cqw;}
+.brand-lockup-heading{grid-column:1/8;align-self:start;}
+.brand-lockup-heading .brand-template-tag{background:#fff;color:var(--brand-ink);}
+.brand-lockup-heading .brand-template-tag i{background:var(--brand-violet);}
+.brand-lockup-heading h2{font-size:4.55cqw;color:var(--brand-ink);}
+.brand-lockup-description{grid-column:9/-1;font-size:var(--brand-body);line-height:1.65;color:var(--ds-muted);align-self:start;margin-top:6.1cqw;}
+.brand-lockup-card{border-radius:2.2cqw;position:relative;min-width:0;display:grid;place-items:center;margin:0;}
+.brand-lockup-primary{grid-column:1/9;background:#fff;}
+.brand-lockup-reverse{grid-column:9/-1;background:var(--brand-ink);color:#fff;}
+.brand-lockup-clear{width:72%;height:52%;border:1px dashed #e1e1e4;border-radius:2cqw;display:grid;place-items:center;}
+.brand-lockup-clear img{width:79%;height:auto;filter:brightness(0) saturate(100%);}
+.brand-lockup-card>p{position:absolute;bottom:2cqw;left:2.2cqw;font-size:var(--brand-body);color:#818187;margin:0;}
+.brand-lockup-reverse>p{color:#b4b4ba;}
+.brand-reverse-center{display:grid;place-items:center;gap:1.3cqw;}
+.brand-reverse-center strong{font-size:3cqw;letter-spacing:-.04em;font-weight:500;}
+.brand-language-section{background:#fdfdfd;color:var(--brand-ink);}
+.brand-language-layout{padding-top:5.55cqw;grid-template-rows:18.6cqw 17.9cqw;row-gap:6.15cqw;align-items:center;}
+.brand-type-display{grid-column:1/9;font-family:var(--ds-font);font-weight:500;font-size:17.7cqw;line-height:.9;letter-spacing:-.075em;white-space:nowrap;align-self:center;}
+.brand-type-details{grid-column:9/-1;align-self:center;min-width:0;}
+.brand-weight-row{display:flex;gap:.5cqw;justify-content:space-between;}
+.brand-weight-row span{background:#f2f2f2;border-radius:999px;padding:1cqw .65cqw;font-size:clamp(10px,1cqw,15px);white-space:nowrap;flex:1;text-align:center;}
+.brand-weight-row span:nth-child(1){font-weight:300;}.brand-weight-row span:nth-child(3){background:var(--brand-ink);color:#fff;font-weight:500;}.brand-weight-row span:nth-child(4){font-weight:600;}
+.brand-type-details p{font-size:var(--brand-body);line-height:1.65;color:var(--ds-muted);margin-top:2.1cqw;}
+.brand-specimen{height:100%;border-radius:2.2cqw;position:relative;display:flex;align-items:flex-start;padding:3.1cqw;overflow:hidden;}
+.brand-number-specimen{grid-column:1/7;background:radial-gradient(ellipse at 10% 10%,#40305e,#1a1a1a 82%);}
+.brand-serif-specimen{grid-column:7/-1;background:radial-gradient(ellipse at 0 0,#ead2f4,#f7f5fa 78%);color:var(--brand-violet);}
+.brand-serif-specimen>div{font-family:var(--brand-serif);font-size:4.65cqw;font-style:italic;letter-spacing:-.06em;line-height:1.05;white-space:nowrap;}
+.brand-specimen>span{position:absolute;bottom:2.1cqw;right:2.2cqw;font-size:var(--brand-body);color:var(--ds-muted);}
+.brand-number-specimen>span{color:#b3a9c3;}
+.brand-dot-number{display:flex;gap:1.3cqw;}
+.brand-dot-digit{display:grid;grid-template-columns:repeat(5,.72cqw);grid-template-rows:repeat(7,.72cqw);gap:.22cqw;}
+.brand-dot-digit i.on{background:#cdc1ff;}
+.brand-color-columns{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));align-items:end;padding-top:7.1cqw;}
+.brand-color-column{background:var(--brand-color);height:calc(var(--brand-color-height)*1cqw/14.4);min-width:0;border-radius:2.2cqw 2.2cqw 0 0;padding:2.15cqw;display:flex;flex-direction:column;justify-content:space-between;}
+.brand-color-light{color:#fff;}.brand-color-dark{color:var(--brand-ink);}
+.brand-color-column>div>span{font-size:var(--brand-body);opacity:.72;}
+.brand-color-column h3{font-size:clamp(14px,1.7cqw,26px);font-weight:400;line-height:1.25;margin:.5cqw 0 0;}
+.brand-color-column p{font-size:var(--brand-label);line-height:1.45;letter-spacing:.03em;opacity:.82;overflow-wrap:anywhere;}
+@media(max-width:760px){
+ .brand-template{--brand-body:15px;--brand-label:12px;--brand-gap:16px;}
+ .brand-template-inner{width:calc(100% - 40px);grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;}
+ .brand-mark-layout,.brand-lockup-layout,.brand-language-layout{min-height:0;padding:56px 0;grid-template-rows:auto;}
+ .brand-mark-copy,.brand-mark-principles,.brand-mark-construction,.brand-lockup-heading,.brand-lockup-description,.brand-lockup-primary,.brand-lockup-reverse,.brand-type-display,.brand-type-details,.brand-number-specimen,.brand-serif-specimen{grid-column:1/-1;grid-row:auto;}
+ .brand-mark-copy h2{font-size:clamp(48px,10vw,76px);margin:20px 0;}
+ .brand-lockup-heading h2{font-size:clamp(44px,9vw,65px);margin:18px 0 0;}
+ .brand-template-tag{padding:10px 14px;gap:8px;}
+ .brand-mark-construction{width:100%;grid-row:2;}
+ .brand-mark-principles li{grid-template-columns:34px 1fr;padding:18px 0;}
+ .brand-mark-principles h3{margin-bottom:6px;}
+ .brand-lockup-description{margin-top:0;}
+ .brand-lockup-card{height:250px;border-radius:24px;}
+ .brand-lockup-clear{border-radius:16px;}
+ .brand-lockup-card>p{left:20px;bottom:20px;font-size:12px;}
+ .brand-reverse-center{gap:14px;}.brand-reverse-center .brand-app-icon{width:82px;}.brand-reverse-center strong{font-size:30px;}
+ .brand-type-display{font-size:19cqw;}
+ .brand-weight-row span{padding:10px 5px;font-size:12px;}
+ .brand-type-details p{margin-top:18px;}
+ .brand-specimen{height:180px;border-radius:24px;padding:24px;}
+ .brand-serif-specimen>div{font-size:8cqw;}
+ .brand-specimen>span{right:20px;bottom:20px;font-size:12px;}
+ .brand-dot-digit{grid-template-columns:repeat(5,7px);grid-template-rows:repeat(7,7px);gap:3px;}
+ .brand-dot-number{gap:12px;}
+ .brand-color-columns{grid-template-columns:repeat(3,minmax(0,1fr));padding-top:0;align-items:stretch;}
+ .brand-color-column{height:210px;border-radius:20px 20px 0 0;padding:14px;}
+ .brand-color-column h3{font-size:16px;}.brand-color-column p{font-size:10px;}
+}
+</style>
 </head>
 <body>
 <header class="portfolio-header Cq-GcG" data-theme="light">
@@ -988,54 +1081,50 @@ body{font-family:var(--ds-font);color:var(--ds-ink);background:var(--ds-neutral)
 </div></div></section>
 
 
-<section class="case-brand" id="brand-identity" data-nav-rgb="253,253,253" data-nav-theme="light" aria-labelledby="brand-title">
-  <div class="case-module-grid brand-grid">
-    <header class="brand-heading">
-      <h2 id="brand-title" lang="zh-CN">CoinW AI 品牌设计</h2>
-      <p lang="zh-CN">从识别、语言到应用，构建 CoinW AI Trade Agent 的品牌系统。</p>
-    </header>
-
-    <article class="brand-card brand-wordmark">
-      <h3>Brand Identity</h3>
-      <div class="brand-visual">
-        <img src="assets/brand-wordmark.svg" width="389" height="81" alt="CoinW AI 的白色标志与字标" loading="lazy" decoding="async">
-      </div>
-    </article>
-
-    <article class="brand-card brand-persona">
-      <h3>AI Persona</h3>
-      <div class="brand-visual">
-        <img src="assets/brand-persona.png" width="120" height="120" alt="CoinW AI 的紫色圆形角色" loading="lazy" decoding="async">
-      </div>
-    </article>
-
-    <article class="brand-card brand-app">
-      <h3>App UI</h3>
-      <div class="brand-visual">
-        <img src="assets/brand-app.png" width="160" height="206" alt="CoinW AI 移动端的思考状态与提问输入框" loading="lazy" decoding="async">
-      </div>
-    </article>
-
-    <article class="brand-card brand-type">
-      <h3 lang="zh-CN">作品集字体</h3>
-      <p class="brand-type-sample">Aa <span lang="zh-CN">智</span></p>
-      <p class="brand-type-caption" lang="zh-CN">Satoshi + 苹方</p>
-    </article>
-
-    <article class="brand-card brand-colors">
-      <h3>Brand Color</h3>
-      <ul class="brand-swatches">
-        <li style="--swatch:linear-gradient(239deg,#8757ff,#cdc1ff 25%,#ece8ff 63%,#ead2f4 98%)">Gradient</li>
-        <li style="--swatch:#ece8ff">#ECE8FF</li>
-        <li style="--swatch:#cdc1ff">#CDC1FF</li>
-        <li style="--swatch:#ead2f4">#EAD2F4</li>
-        <li style="--swatch:#8757ff">#8757FF</li>
-        <li style="--swatch:var(--ds-white)">#FFFFFF</li>
-        <li style="--swatch:var(--ds-neutral)">#F2F2F2</li>
-        <li style="--swatch:#1a1a1a">#1A1A1A</li>
-      </ul>
-    </article>
+<section class="case-brand brand-template brand-mark-section" id="brand-identity" data-nav-rgb="135,87,255" data-nav-theme="dark" aria-labelledby="brand-title">
+ <div class="brand-template-inner brand-mark-layout">
+  <div class="brand-mark-copy">
+   <span class="brand-template-tag"><i></i> LOGOMARK</span>
+   <h2 id="brand-title">A new way<br>to trade with AI</h2>
+   <p>CoinW AI brings intelligent assistance into the trading experience. The four-point mark represents a clear, recognizable AI identity across product surfaces.</p>
   </div>
+  <ol class="brand-mark-principles">
+   <li><span>01</span><div><h3>Clear identity</h3><p>A recognizable AI entry point</p></div></li>
+   <li><span>02</span><div><h3>Connected experience</h3><p>AI throughout the trading journey</p></div></li>
+   <li><span>03</span><div><h3>Soft square</h3><p>An adaptable app-ready shape</p></div></li>
+  </ol>
+  <div class="brand-mark-construction" aria-label="CoinW AI logo construction illustration">
+   <svg class="brand-guide-lines" viewBox="0 0 680 680" width="680" height="680" aria-hidden="true">
+    <g fill="none" stroke="currentColor" stroke-width="1"><circle cx="340" cy="340" r="306"/><path d="M0 124H680M0 340H680M0 556H680M124 0V680M340 0V680M556 0V680"/></g>
+    <g fill="white"><circle cx="124" cy="124" r="4"/><circle cx="556" cy="124" r="4"/><circle cx="124" cy="556" r="4"/><circle cx="556" cy="556" r="4"/></g>
+   </svg>
+   <div class="brand-app-icon brand-construction-icon"><span class="brand-symbol-crop" aria-hidden="true"><img src="assets/brand-wordmark.svg" alt="" width="389" height="81"></span><span class="brand-inner-circle" aria-hidden="true"></span></div>
+   <span class="brand-guide-caption">Logomark · construction study</span>
+  </div>
+ </div>
+</section>
+<section class="case-brand brand-template brand-lockup-section" id="brand-logo-system" data-nav-rgb="247,247,247" data-nav-theme="light" aria-labelledby="brand-lockup-title">
+ <div class="brand-template-inner brand-lockup-layout">
+  <div class="brand-lockup-heading"><span class="brand-template-tag"><i></i> LOGO SYSTEM</span><h2 id="brand-lockup-title">A new way<br>to trade with AI</h2></div>
+  <p class="brand-lockup-description">Logo lockups and app icons — a consistent visual identity across CoinW AI, the trading app and digital touchpoints.</p>
+  <article class="brand-lockup-card brand-lockup-primary">
+   <div class="brand-lockup-clear"><img src="assets/brand-wordmark.svg" width="389" height="81" alt="CoinW AI primary logo"></div>
+   <p>Primary lockup · clear space study</p>
+  </article>
+  <article class="brand-lockup-card brand-lockup-reverse">
+   <div class="brand-reverse-center"><div class="brand-app-icon"><span class="brand-symbol-crop"><img src="assets/brand-wordmark.svg" width="389" height="81" alt=""></span></div><strong>CoinW AI</strong></div>
+   <p>Stacked · reversed</p>
+  </article>
+ </div>
+</section>
+<section class="case-brand brand-template brand-language-section" id="brand-visual-language" data-nav-rgb="253,253,253" data-nav-theme="light" aria-label="CoinW AI typography and color">
+ <div class="brand-template-inner brand-language-layout">
+  <div class="brand-type-display">Satoshi</div>
+  <div class="brand-type-details"><div class="brand-weight-row"><span>Light</span><span>Regular</span><span>Medium</span><span>Semibold</span></div><p>Aa Bb Cc 0123456789<br>Headlines 32–56 · Body 16 · Labels 12–14</p></div>
+  <div class="brand-specimen brand-number-specimen"><div class="brand-dot-number" aria-label="82"><div class="brand-dot-digit"><i class=""></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i></div><div class="brand-dot-digit"><i class=""></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div></div><span>Numbers · visual exploration</span></div>
+  <div class="brand-specimen brand-serif-specimen"><div>Intelligent trading</div><span>Editorial · emphasis</span></div>
+ </div>
+ <div class="brand-color-columns" aria-label="CoinW AI color palette"><article class="brand-color-column brand-color-light" style="--brand-color:#1A1A1A;--brand-color-height:496"><div><span>Primary</span><h3>Midnight Ink</h3></div><p>HEX #1A1A1A<br>RGB 26, 26, 26</p></article><article class="brand-color-column brand-color-dark" style="--brand-color:#F2F2F2;--brand-color-height:420"><div><span>Surface</span><h3>Neutral Grey</h3></div><p>HEX #F2F2F2<br>RGB 242, 242, 242</p></article><article class="brand-color-column brand-color-light" style="--brand-color:#8757FF;--brand-color-height:542"><div><span>Brand</span><h3>CoinW Violet</h3></div><p>HEX #8757FF<br>RGB 135, 87, 255</p></article><article class="brand-color-column brand-color-dark" style="--brand-color:#CDC1FF;--brand-color-height:462"><div><span>Soft</span><h3>Lavender</h3></div><p>HEX #CDC1FF<br>RGB 205, 193, 255</p></article><article class="brand-color-column brand-color-dark" style="--brand-color:#ECE8FF;--brand-color-height:362"><div><span>Tint</span><h3>Pale Lilac</h3></div><p>HEX #ECE8FF<br>RGB 236, 232, 255</p></article><article class="brand-color-column brand-color-dark" style="--brand-color:#EAD2F4;--brand-color-height:510"><div><span>Accent</span><h3>Rose Lilac</h3></div><p>HEX #EAD2F4<br>RGB 234, 210, 244</p></article></div>
 </section>
 
 <script>
