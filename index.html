@@ -671,6 +671,127 @@ body{font-family:var(--ds-font);color:var(--ds-ink);background:var(--ds-neutral)
  .flow-screen-2 figcaption,.flow-screen-5 figcaption{width:100%;}
 }
 </style>
+<style>
+.case-brand {
+  background: var(--ds-page);
+  color: var(--ds-ink);
+  scroll-margin-top: var(--case-nav-height, 58px);
+}
+.brand-grid {
+  padding-block: var(--ds-section-pad);
+  row-gap: var(--case-grid-gap);
+}
+.brand-heading {
+  grid-column: 1 / -1;
+  margin-bottom: var(--ds-space-4);
+}
+.brand-heading h2 {
+  margin: 0;
+  font-size: var(--ds-display);
+  font-weight: var(--ds-semibold);
+  line-height: var(--ds-leading-display);
+  letter-spacing: -.04em;
+}
+.brand-heading p {
+  margin: var(--ds-space-3) 0 0;
+  color: var(--ds-muted);
+  font-size: var(--ds-subtitle);
+  line-height: var(--ds-leading-body);
+}
+.brand-card {
+  min-width: 0;
+  min-height: 232px;
+  margin: 0;
+  padding: var(--ds-panel-pad);
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-space-5);
+  border-radius: var(--ds-card-radius);
+  background: var(--ds-neutral);
+}
+.brand-card h3 {
+  margin: 0;
+  font-size: var(--ds-small);
+  font-weight: var(--ds-semibold);
+  line-height: var(--ds-leading-heading);
+}
+.brand-visual {
+  flex: 1;
+  display: grid;
+  place-items: center;
+}
+.brand-visual img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+.brand-wordmark {
+  grid-column: span 6;
+  min-height: clamp(256px, 28vw, 384px);
+  background: linear-gradient(117deg, #cdc1ff, #8757ff);
+}
+.brand-persona {
+  grid-column: span 3;
+  background: var(--ds-white);
+  border: 1px solid var(--ds-line);
+}
+.brand-app {
+  grid-column: span 3;
+  background: #ece8ff;
+}
+.brand-type { grid-column: span 4; }
+.brand-colors { grid-column: span 8; }
+.brand-type-sample {
+  margin: auto 0 0;
+  font-size: var(--ds-display);
+  font-weight: var(--ds-semibold);
+  line-height: var(--ds-leading-display);
+  letter-spacing: -.04em;
+}
+.brand-type-caption {
+  margin: 0;
+  color: var(--ds-text);
+  font-size: var(--ds-small);
+}
+.brand-swatches {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--ds-space-4) var(--ds-space-3);
+  padding: 0;
+  margin: auto 0 0;
+  list-style: none;
+}
+.brand-swatches li {
+  min-width: 0;
+  font-size: var(--ds-label);
+  color: var(--ds-text);
+}
+.brand-swatches li::before {
+  content: "";
+  display: block;
+  height: 44px;
+  margin-bottom: var(--ds-space-2);
+  border: 1px solid var(--ds-line);
+  border-radius: var(--ds-space-3);
+  background: var(--swatch);
+}
+@media (max-width: 1199px) {
+  .brand-wordmark { grid-column: 1 / -1; }
+  .brand-persona, .brand-app { grid-column: span 4; }
+  .brand-type { grid-column: span 3; }
+  .brand-colors { grid-column: span 5; }
+}
+@media (max-width: 760px) {
+  .brand-card { min-height: 0; }
+  .brand-wordmark { min-height: 210px; }
+  .brand-persona, .brand-app { grid-column: span 2; }
+  .brand-type, .brand-colors { grid-column: 1 / -1; }
+  .brand-heading { margin-bottom: var(--ds-space-2); }
+}
+@media (max-width: 360px) {
+  .brand-swatches { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+</style>
 </head>
 <body>
 <header class="portfolio-header Cq-GcG" data-theme="light">
@@ -866,6 +987,56 @@ body{font-family:var(--ds-font);color:var(--ds-ink);background:var(--ds-neutral)
 <div class="flow-symbol flow-symbol-one" aria-hidden="true">✦</div><div class="flow-symbol flow-symbol-two" aria-hidden="true">↗</div><div class="flow-symbol flow-symbol-three" aria-hidden="true">◎</div>
 </div></div></section>
 
+
+<section class="case-brand" id="brand-identity" data-nav-rgb="253,253,253" data-nav-theme="light" aria-labelledby="brand-title">
+  <div class="case-module-grid brand-grid">
+    <header class="brand-heading">
+      <h2 id="brand-title" lang="zh-CN">CoinW AI 品牌设计</h2>
+      <p lang="zh-CN">从识别、语言到应用，构建 CoinW AI Trade Agent 的品牌系统。</p>
+    </header>
+
+    <article class="brand-card brand-wordmark">
+      <h3>Brand Identity</h3>
+      <div class="brand-visual">
+        <img src="assets/brand-wordmark.svg" width="389" height="81" alt="CoinW AI 的白色标志与字标" loading="lazy" decoding="async">
+      </div>
+    </article>
+
+    <article class="brand-card brand-persona">
+      <h3>AI Persona</h3>
+      <div class="brand-visual">
+        <img src="assets/brand-persona.png" width="120" height="120" alt="CoinW AI 的紫色圆形角色" loading="lazy" decoding="async">
+      </div>
+    </article>
+
+    <article class="brand-card brand-app">
+      <h3>App UI</h3>
+      <div class="brand-visual">
+        <img src="assets/brand-app.png" width="160" height="206" alt="CoinW AI 移动端的思考状态与提问输入框" loading="lazy" decoding="async">
+      </div>
+    </article>
+
+    <article class="brand-card brand-type">
+      <h3 lang="zh-CN">作品集字体</h3>
+      <p class="brand-type-sample">Aa <span lang="zh-CN">智</span></p>
+      <p class="brand-type-caption" lang="zh-CN">Satoshi + 苹方</p>
+    </article>
+
+    <article class="brand-card brand-colors">
+      <h3>Brand Color</h3>
+      <ul class="brand-swatches">
+        <li style="--swatch:linear-gradient(239deg,#8757ff,#cdc1ff 25%,#ece8ff 63%,#ead2f4 98%)">Gradient</li>
+        <li style="--swatch:#ece8ff">#ECE8FF</li>
+        <li style="--swatch:#cdc1ff">#CDC1FF</li>
+        <li style="--swatch:#ead2f4">#EAD2F4</li>
+        <li style="--swatch:#8757ff">#8757FF</li>
+        <li style="--swatch:var(--ds-white)">#FFFFFF</li>
+        <li style="--swatch:var(--ds-neutral)">#F2F2F2</li>
+        <li style="--swatch:#1a1a1a">#1A1A1A</li>
+      </ul>
+    </article>
+  </div>
+</section>
 
 <script>
 // Optional, replaceable After-screen motion. Keep the original mockup as a fallback.
